@@ -23,6 +23,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     runtimeOnly 'com.h2database:h2'
     testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testRuntimeOnly 'org.hibernate.orm:hibernate-scan-jandex' //추가
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
