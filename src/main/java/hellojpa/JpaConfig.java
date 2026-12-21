@@ -20,6 +20,7 @@ public class JpaConfig {
         configuration.property("hibernate.show_sql", "true");
         configuration.property("hibernate.format_sql", "true");
         configuration.property("hibernate.use_sql_comments", "true");
+        configuration.property("hibernate.dialect", "org.hibernate.dialect.MySQLDialect");
 
         return configuration;
     }

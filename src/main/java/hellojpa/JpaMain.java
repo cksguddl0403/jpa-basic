@@ -5,6 +5,8 @@ import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.PersistenceConfiguration;
 
+import java.util.List;
+
 public class JpaMain {
     public static void main(String[] args) {
         PersistenceConfiguration configuration = JpaConfig.createConfiguration();
@@ -15,9 +17,11 @@ public class JpaMain {
         tx.begin(); // 트랜잭션 시작
 
         try {
-            Member findMember = em.find(Member.class, 2L);
-            em.remove(findMember);
-            
+            List<Member> result = em.createQuery("select m from Member as m", Member.class)
+                    .setFirstResult(5)
+                    .setMaxResults(8)
+                    .getResultList();
+
             tx.commit();
         } catch (Exception e) {
             e.printStackTrace();
