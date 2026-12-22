@@ -1,0 +1,14 @@
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %level %logger -- %msg%n</pattern>
+        </encoder>
+    </appender>
+    <!-- JDBC 배치 로그 -->
+    <logger name="org.hibernate.orm.jdbc.batch" level="TRACE"/>
+    <!-- 파라미터 바인딩 로그 -->
+    <!-- <logger name="org.hibernate.orm.jdbc.bind" level="TRACE"/> -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>
